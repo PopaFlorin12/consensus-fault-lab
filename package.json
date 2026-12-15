@@ -1,0 +1,15 @@
+{
+  "name": "consensus-fault-lab",
+  "version": "1.0.0",
+  "description": "Deterministic browser lab for leader election under faults (Bully, Ring, Raft) with seed search and a space-time diagram.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node serve.mjs"
+  }
+}

@@ -1,0 +1,213 @@
+/* Fallback theme tokens; the page's style.css may override them. Okabe-Ito palette. */
+:root {
+  --fg: #1a1a1a;
+  --muted: #6b6b6b;
+  --bg: #ffffff;
+  --panel: #f5f5f2;
+  --c-leader: #0072B2;
+  --c-fail: #D55E00;
+  --c-lost: #CC79A7;
+  --c-part1: rgba(0, 158, 115, 0.12);
+  --c-part2: rgba(240, 228, 66, 0.22);
+  --c-stale: #E69F00;
+  --c-fail-text: #A84A00;
+  --c-stale-text: #7A5000;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #e8e8e8;
+    --muted: #9a9a9a;
+    --bg: #15171a;
+    --panel: #1e2125;
+    --c-leader: #56B4E9;
+    --c-fail: #D55E00;
+    --c-lost: #CC79A7;
+    --c-part1: rgba(0, 158, 115, 0.2);
+    --c-part2: rgba(240, 228, 66, 0.14);
+    --c-stale: #E69F00;
+    --c-fail-text: #FF8A3D;
+    --c-stale-text: #F0B429;
+  }
+}
+
+.diagram-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  background: var(--panel);
+  border-radius: 6px;
+}
+
+.diagram {
+  display: block;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 11px;
+  color: var(--fg);
+}
+
+.diagram text {
+  fill: var(--fg);
+}
+
+.diagram .tick-label,
+.diagram .partition-label {
+  fill: var(--muted);
+  font-size: 10px;
+}
+
+.diagram .grid {
+  stroke: var(--muted);
+  stroke-width: 0.5;
+  opacity: 0.3;
+}
+
+.diagram .lane {
+  stroke: var(--fg);
+  stroke-width: 1.5;
+}
+
+.diagram .lane.down {
+  stroke: var(--muted);
+  stroke-dasharray: 4 4;
+}
+
+.diagram .lane-label {
+  font-weight: 600;
+}
+
+.diagram .partition.group-0,
+.diagram .partition.group-2 {
+  fill: var(--c-part1);
+}
+
+.diagram .partition.group-1,
+.diagram .partition.group-3 {
+  fill: var(--c-part2);
+}
+
+.diagram .partition.group-alone {
+  fill: none;
+  stroke: var(--muted);
+  stroke-dasharray: 2 3;
+  stroke-width: 0.75;
+}
+
+/* Patterned rects get their fill from the fill="url(#…)" attribute, so no CSS fill here. */
+.diagram .stale-bg {
+  fill: var(--c-stale);
+  opacity: 0.08;
+}
+
+.diagram .stale-line {
+  stroke: var(--c-stale);
+  stroke-width: 2;
+  opacity: 0.35;
+}
+
+.diagram .stale-label {
+  fill: var(--c-stale-text);
+  paint-order: stroke;
+  stroke: var(--panel);
+  stroke-width: 3px;
+  font-size: 10px;
+  font-style: italic;
+}
+
+.diagram .band:not(.violation) {
+  fill: var(--c-leader);
+}
+
+.diagram .band.violation {
+  stroke: var(--c-fail);
+  stroke-width: 1.5;
+}
+
+/* Hides the plain band under a hatched part, so both themes keep the hatch contrast. */
+.diagram .band-cut {
+  fill: var(--panel);
+}
+
+.diagram .hatch-bg {
+  fill: var(--c-fail);
+  opacity: 0.35;
+}
+
+.diagram .hatch-line {
+  stroke: var(--c-fail);
+  stroke-width: 3;
+}
+
+.diagram .band-label {
+  fill: var(--bg);
+  font-size: 9px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.diagram .msg-line {
+  stroke: var(--fg);
+  stroke-width: 1.25;
+}
+
+.diagram .msg.heartbeat .msg-line {
+  stroke: var(--muted);
+  stroke-width: 0.6;
+  opacity: 0.5;
+}
+
+.diagram .msg.lost .msg-line {
+  stroke: var(--c-lost);
+  stroke-dasharray: 3 2;
+}
+
+.diagram .msg-x {
+  stroke: var(--c-lost);
+  stroke-width: 2;
+}
+
+.diagram .msg:hover .msg-line {
+  stroke-width: 2.5;
+  opacity: 1;
+}
+
+.diagram .arrow-head {
+  fill: var(--fg);
+}
+
+.diagram .arrow-head.heartbeat {
+  fill: var(--muted);
+  opacity: 0.5;
+}
+
+.diagram .violation-line {
+  stroke: var(--c-fail);
+  stroke-width: 2;
+  stroke-dasharray: 6 3;
+}
+
+.diagram .violation-label {
+  fill: var(--c-fail-text);
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--panel);
+  stroke-width: 3px;
+}
+
+.diagram .cursor-line {
+  stroke: var(--fg);
+  stroke-width: 1;
+  opacity: 0.8;
+}
+
+.diagram .cursor-label {
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--panel);
+  stroke-width: 3px;
+}
+
+@media (forced-colors: active) {
+  .diagram .band:not(.violation) { fill: CanvasText; }
+  .diagram .violation-line, .diagram .cursor-line { stroke: CanvasText; }
+}

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Deterministic browser lab for leader election under faults: find a Bully, Ring or Raft run with two leaders and replay it step by step.">
+  <title>Consensus Fault Lab</title>
+  <link rel="stylesheet" href="src/ui/diagram.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-header">
+    <h1>Consensus Fault Lab</h1>
+    <p class="lead">Leader election under crashes and network splits. The lab searches for a run where two nodes are leader at the same time, then lets you replay it.</p>
+  </header>
+
+  <main>
+    <noscript><p class="notice">This lab runs the simulations in your browser and needs JavaScript.</p></noscript>
+
+    <section class="panel" aria-labelledby="controls-title">
+      <h2 id="controls-title" class="visually-hidden">Controls</h2>
+      <div class="controls">
+        <label class="field">Protocol <select id="protocol"></select></label>
+        <label class="field">Nodes (n) <input id="n" type="number" inputmode="numeric" value="5" step="1"></label>
+        <label class="field">Jitter <input id="jitter" type="number" inputmode="numeric" value="1" step="1"></label>
+        <label class="field">Fault profile <select id="profile"></select></label>
+        <label class="field">maxTime <input id="max-time" type="number" inputmode="numeric" value="120" step="10"></label>
+      </div>
+      <p id="profile-desc" class="muted"></p>
+      <div class="buttons">
+        <button id="find" type="button" class="primary">Find a failure</button>
+        <button id="cancel" type="button" hidden>Cancel</button>
+        <button id="shrink" type="button" disabled>Shrink</button>
+        <button id="copy-link" type="button">Copy link</button>
+        <input id="share-url" type="text" readonly hidden aria-label="Link to this run">
+      </div>
+      <p id="status" role="status" aria-live="polite">Loading…</p>
+    </section>
+
+    <section class="panel" aria-labelledby="run-title">
+      <h2 id="run-title" class="visually-hidden">Current run</h2>
+      <div id="verdict" class="verdict">
+        <span id="verdict-icon" class="verdict-icon" aria-hidden="true">…</span>
+        <strong id="verdict-text">Loading the first run…</strong>
+      </div>
+      <p id="run-info" class="muted"></p>
+
+      <div id="diagram" class="diagram-scroll" tabindex="0" aria-label="Space-time diagram, scrolls horizontally"></div>
+
+      <div id="timeline" class="timeline" role="group" aria-label="Timeline. Left and Right arrows jump to the previous or next event.">
+        <div class="timeline-row">
+          <button id="step-back" type="button" aria-label="Step back to the previous event">◀ Back</button>
+          <button id="play" type="button" aria-pressed="false">Play</button>
+          <button id="step-forward" type="button" aria-label="Step forward to the next event">Next ▶</button>
+          <output id="time-label" for="time-slider">t = 0</output>
+        </div>
+        <input id="time-slider" type="range" min="0" max="120" step="1" value="0" aria-label="Time">
+        <p id="leaders" class="leaders"></p>
+        <ul id="events" class="events" aria-live="polite"></ul>
+      </div>
+
+      <div class="details">
+        <div>
+          <h3>Metrics</h3>
+          <dl id="metrics" class="metrics"></dl>
+        </div>
+        <div>
+          <h3>Faults in this run</h3>
+          <ul id="fault-list" class="fault-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" aria-labelledby="bench-title">
+      <h2 id="bench-title">Compare protocols</h2>
+      <p class="muted">Runs every protocol on the same seeds and the same faults, using the n, jitter, profile and maxTime set above. It runs in the background.</p>
+      <button id="compare" type="button">Compare protocols</button>
+      <div class="table-scroll">
+        <table id="bench-table" hidden>
+          <caption id="bench-caption"></caption>
+          <thead>
+            <tr>
+              <th scope="col">Protocol</th>
+              <th scope="col">Runs</th>
+              <th scope="col">Runs with two leaders in one term</th>
+              <th scope="col">Median time with two leaders</th>
+              <th scope="col">First failing seed</th>
+              <th scope="col">Avg messages (no heartbeats)</th>
+              <th scope="col">Avg convergence time</th>
+            </tr>
+          </thead>
+          <tbody id="bench-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel prose" aria-labelledby="about-title">
+      <h2 id="about-title">What am I looking at?</h2>
+      <p><strong>A failure</strong> is two leaders alive at the same time in the same term. Each horizontal line is a node, time goes left to right, arrows are messages. Blue bars are leaders, and the hatched part is when there are two of them.</p>
+      <p><strong>Overlap time in Raft is not a failure.</strong> An old leader cut off by a partition can stay in an older term while the others elect a new leader in a higher term. The old one has no majority, so it cannot commit anything, and it steps down as soon as it hears the higher term.</p>
+      <p><strong>Bully and Ring are not "wrong".</strong> They assume a synchronous network and perfect failure detection. The lab shows what happens when that assumption breaks.</p>
+      <p><strong>Raft with amnesia</strong> is a deliberate bug: it forgets its term and vote after a crash. It is there to show that the search catches real mistakes: pick it with the "restarts" profile and press "Find a failure".</p>
+      <p>Everything is deterministic: the same link always gives the same run. Source code: <a href="https://github.com/PopaFlorin12/consensus-fault-lab">github.com/PopaFlorin12/consensus-fault-lab</a>.</p>
+    </section>
+  </main>
+
+  <script type="module" src="src/ui/app.js"></script>
+</body>
+</html>
