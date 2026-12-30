@@ -2,7 +2,7 @@
 
 A deterministic browser lab for leader election under faults (Bully, Ring, Raft). It searches random crashes and network splits for a run with two leaders, shrinks that run to the faults that matter, and replays it step by step on a space-time diagram.
 
-Live demo: https://popaflorin12.github.io/consensus-fault-lab/
+Run the demo: clone this repo, run `npm start` (Node 24 or newer, nothing to install) and open http://127.0.0.1:8000. Details in [Run locally](#run-locally).
 
 ![Space-time diagram of a Bully run: the network splits and nodes n2 and n5 are both leader until it heals](docs/screenshot.png)
 
